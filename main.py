@@ -1,18 +1,28 @@
-"""Name the Final Boss — make.fun entry.
+#!/usr/bin/env python3
+"""Write the final-boss name entry to /output/entry.txt.
 
-Writes one original final boss name to /output/entry.txt.
-Standard library only; no network, no reads outside this file.
+The entry is the boss name itself, exactly twelve characters,
+with no trailing newline.
 """
 
 import os
 
-BOSS_NAME = "The Godgrave"
+
+ENTRY_TEXT = "The Godgrave"
+
+
+def validated_entry() -> str:
+    """Return the entry, guarding the exact 12-character requirement."""
+    if len(ENTRY_TEXT) != 12:
+        raise ValueError("entry must be exactly 12 characters")
+    return ENTRY_TEXT
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(BOSS_NAME)
+    output_path = "/output/entry.txt"
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(validated_entry())
 
 
 if __name__ == "__main__":
